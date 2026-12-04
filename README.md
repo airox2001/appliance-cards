@@ -1,0 +1,84 @@
+# Appliance Cards
+
+Futuristic, animated neon cards for Home Assistant: **washing machine**, **dishwasher** and **tumble dryer**.
+
+| Card | What it shows |
+|---|---|
+| `custom:washer-card` | Neon washing machine with tumbling / spinning drum, water and bubbles, progress ring around the door. Big phase label (Weighing, Washing, Rinsing, Spinning, Finished…), step bar, time left and end time, progress %, water temperature, spin speed, rinses, cycle energy and cost, cycle counter, power |
+| `custom:dishwasher-card` | Neon dishwasher with rotating spray arms, water jets, steam and glowing heater. Phase from power: Off / Washing / Heating |
+| `custom:dryer-card` | Neon tumble dryer with turning drum and hot-air waves. Phase from power: Off / Tumbling / Drying |
+
+All cards are in Italian by default (`lang: en` for English) and can show an optional ⏻ button to switch the appliance's smart plug.
+
+## Requirements
+
+- **Washing machine card:** made for **Samsung washing machines connected to Home Assistant** (SmartThings integration). Phase, time left, progress, temperature, spin and rinses come from the Samsung entities. It still works with only a power sensor, but then the phase is estimated from watts.
+- **Dishwasher card and dryer card:** need a **smart plug that measures power (W)**. The phase is worked out from the power reading.
+
+## Installation
+
+**HACS (custom repository):** HACS → ⋮ → Custom repositories → `https://github.com/airox2001/appliance-cards`, category **Dashboard**, then install *Appliance Cards*.
+
+**Manual:** copy `appliance-cards.js` to `/config/www/` and add the resource `/local/appliance-cards.js` (JavaScript module) in Settings → Dashboards → Resources.
+
+## Washer card (Samsung)
+
+```yaml
+type: custom:washer-card
+entity: sensor.washer_plug_power              # power sensor (W)
+name: Washing machine
+phase: sensor.washer_washer_job_state         # Samsung job state
+state: sensor.washer_washer_machine_state     # run / pause / stop
+end: sensor.washer_washer_completion_time     # completion time
+progress: sensor.washer_progress              # %
+temp: select.washer_water_temperature
+spin: select.washer_spin_level
+rinse: number.washer_rinse_cycles
+cycle_energy: sensor.washer_cycle_energy      # optional, kWh of the current cycle
+cycles: counter.washer_cycles                 # optional, cycle counter
+price: input_number.energy_price              # optional, €/kWh (entity or number)
+switch: switch.washer_plug                    # optional, smart plug on/off button
+```
+
+`cycle_energy` and `cycles` are helpers you create yourself: a template sensor (energy now − energy at cycle start) and a counter increased by an automation when the job state becomes `finish`.
+
+## Dishwasher card
+
+```yaml
+type: custom:dishwasher-card
+entity: sensor.dishwasher_plug_power
+name: Dishwasher
+energy: sensor.dishwasher_plug_energy   # optional
+switch: switch.dishwasher_plug          # optional
+```
+
+## Dryer card
+
+```yaml
+type: custom:dryer-card
+entity: sensor.dryer_plug_power
+name: Dryer
+energy: sensor.dryer_plug_energy   # optional
+switch: switch.dryer_plug          # optional
+```
+
+## Options
+
+| Option | Default | Description |
+|---|---|---|
+| `entity` | required | Power sensor (W) |
+| `name` | friendly name | Title |
+| `lang` | `it` | `it` or `en` |
+| `max` | `2500` | Power used for the power bar |
+| `off_threshold` | `5` | Below this (W) the appliance is Off |
+| `heat_threshold` | `1200` | Washer / dishwasher: above this (W) it is heating |
+| `spin_threshold` | `250` | Washer without `phase`: above this (W) it is spinning |
+| `dry_threshold` | `400` | Dryer: above this (W) it is drying, below it is tumbling |
+| `energy` | — | Total energy sensor (kWh) |
+| `switch` | — | Smart plug switch: shows a ⏻ button |
+
+Tapping the card opens the more-info dialog.
+
+## License
+
+MIT
