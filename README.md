@@ -1,5 +1,7 @@
 # Appliance Cards
 
+![Washing machine, dishwasher and dryer cards](images/appliance-cards.png)
+
 Futuristic, animated neon cards for Home Assistant: **washing machine**, **dishwasher** and **tumble dryer**.
 
 | Card | What it shows |
