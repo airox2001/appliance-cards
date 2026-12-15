@@ -19,7 +19,10 @@ All cards are in Italian by default (`lang: en` for English) and can show an opt
 
 ## Installation
 
-**HACS (custom repository):** HACS → ⋮ → Custom repositories → `https://github.com/airox2001/appliance-cards`, category **Dashboard**, then install *Appliance Cards*.
+**Home Assistant Marketplace (2026.11 and newer):** Settings → Marketplace, search for *Appliance Cards* and install it.
+If it is not in the catalog yet, use **Add from link** with `https://github.com/airox2001/appliance-cards` (type: Dashboard).
+
+**HACS (2026.10 and older):** HACS → ⋮ → Custom repositories → `https://github.com/airox2001/appliance-cards`, category **Dashboard**, then install *Appliance Cards*.
 
 **Manual:** copy `appliance-cards.js` to `/config/www/` and add the resource `/local/appliance-cards.js` (JavaScript module) in Settings → Dashboards → Resources.
 
