@@ -84,6 +84,17 @@ switch: switch.dryer_plug          # optional
 
 Tapping the card opens the more-info dialog.
 
+## SmartThings changes (December 2026)
+
+Since **15 December 2026** the official SmartThings integration only works with a paid **SmartThings API Developer Plan** and has to be set up again with a Personal Access Token (Home Assistant 2026.12 and newer). The washer entities themselves did not change: job state, machine state and completion time keep the same values.
+
+**Washer card, three ways to feed it**
+- **SmartThings (official):** nothing changes. Use `phase` (washer job state), `state` (machine state), `end` (completion time) and the other Samsung entities as in the example above. If you re-added the integration and the entity IDs changed, update them in the card.
+- **[LocalThings](https://github.com/mbillow/localthings) or another integration:** map its entities to the same keys. `phase` understands the Samsung job states (`none`, `weight_sensing`, `wash`, `rinse`, `spin`, `finish`, ...); unknown values still show the washer as running.
+- **No Samsung entities at all:** use only the smart plug power sensor as `entity` (the phase is estimated from watts), or give `phase` a template sensor of your own that returns `none`, `wash`, `rinse`, `spin` or `finish`.
+
+The dishwasher and dryer cards only use a smart plug, so they are not affected.
+
 ## License
 
 MIT
