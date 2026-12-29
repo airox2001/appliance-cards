@@ -6,11 +6,23 @@ Futuristic, animated neon cards for Home Assistant: **washing machine**, **dishw
 
 | Card | What it shows |
 |---|---|
-| `custom:washer-card` | Neon washing machine with tumbling / spinning drum, water and bubbles, progress ring around the door. Big phase label (Weighing, Washing, Rinsing, Spinning, Finished…), step bar, time left and end time, progress %, water temperature, spin speed, rinses, cycle energy and cost, cycle counter, power |
-| `custom:dishwasher-card` | Neon dishwasher with rotating spray arms, water jets, steam and glowing heater. Phase from power: Off / Washing / Heating |
-| `custom:dryer-card` | Neon tumble dryer with turning drum and hot-air waves. Phase from power: Off / Tumbling / Drying |
+| `custom:appliance-washer-card` | Neon washing machine with tumbling / spinning drum, water and bubbles, progress ring around the door. Big phase label (Weighing, Washing, Rinsing, Spinning, Finished…), step bar, time left and end time, progress %, water temperature, spin speed, rinses, cycle energy and cost, cycle counter, power |
+| `custom:appliance-dishwasher-card` | Neon dishwasher with rotating spray arms, water jets, steam and glowing heater. Phase from power: Off / Washing / Heating |
+| `custom:appliance-dryer-card` | Neon tumble dryer with turning drum and hot-air waves. Phase from power: Off / Tumbling / Drying |
 
 All cards are in Italian by default (`lang: en` for English) and can show an optional ⏻ button to switch the appliance's smart plug.
+
+## Card names changed in 2.0.0
+
+Version 2.0.0 gives the cards their own names, so they no longer clash with other cards in the HACS catalog.
+
+| Card | New name (use this) | Old name |
+|---|---|---|
+| Washing machine | `custom:appliance-washer-card` | `custom:washer-card`: still works if no other card uses that name |
+| Dishwasher | `custom:appliance-dishwasher-card` | `custom:dishwasher-card`: **no longer works** (that name belongs to another card) |
+| Tumble dryer | `custom:appliance-dryer-card` | `custom:dryer-card`: still works if no other card uses that name |
+
+**What to do:** in your dashboards replace `custom:dishwasher-card` with `custom:appliance-dishwasher-card` (required), and preferably also `custom:washer-card` with `custom:appliance-washer-card` and `custom:dryer-card` with `custom:appliance-dryer-card`. All the other options stay the same.
 
 ## Requirements
 
@@ -28,7 +40,7 @@ On Home Assistant 2026.11 and newer HACS is built in: you find it under **Settin
 ## Washer card (Samsung)
 
 ```yaml
-type: custom:washer-card
+type: custom:appliance-washer-card
 entity: sensor.washer_plug_power              # power sensor (W)
 name: Washing machine
 phase: sensor.washer_washer_job_state         # Samsung job state
@@ -49,7 +61,7 @@ switch: switch.washer_plug                    # optional, smart plug on/off butt
 ## Dishwasher card
 
 ```yaml
-type: custom:dishwasher-card
+type: custom:appliance-dishwasher-card
 entity: sensor.dishwasher_plug_power
 name: Dishwasher
 energy: sensor.dishwasher_plug_energy   # optional
@@ -59,7 +71,7 @@ switch: switch.dishwasher_plug          # optional
 ## Dryer card
 
 ```yaml
-type: custom:dryer-card
+type: custom:appliance-dryer-card
 entity: sensor.dryer_plug_power
 name: Dryer
 energy: sensor.dryer_plug_energy   # optional

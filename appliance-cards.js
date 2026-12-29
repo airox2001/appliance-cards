@@ -1,5 +1,5 @@
 /* Appliance Cards — futuristic animated washing machine & dishwasher cards for Home Assistant */
-const APC_VERSION = "1.0.2";
+const APC_VERSION = "2.0.0";
 // Escape for every value that comes from entities or config before it goes into innerHTML
 const APC_ESC = v => String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 // Fonts embedded in the file (no network request): Orbitron (variable, 400-900) and Rajdhani 500/700, latin subset, woff2 as served by Google Fonts.
@@ -185,12 +185,18 @@ class ApplianceCard extends HTMLElement {
       ${on?`<ellipse cx="70" cy="167" rx="10" ry="2.5" fill="#FF3B3B" class="gl" style="filter:drop-shadow(0 0 4px #FF3B3B)"/>`:''}</svg>`;
   }
 }
-class WasherCard extends ApplianceCard { get kind(){ return 'washer'; } }
-class DishwasherCard extends ApplianceCard { get kind(){ return 'dishwasher'; } }
-class DryerCard extends ApplianceCard { get kind(){ return 'dryer'; } }
-if(!customElements.get('dryer-card')) customElements.define('dryer-card',DryerCard);
-if(!customElements.get('washer-card')) customElements.define('washer-card',WasherCard);
-if(!customElements.get('dishwasher-card')) customElements.define('dishwasher-card',DishwasherCard);
+// Element names (2.0.0): appliance-*-card are always registered. "washer-card" and "dryer-card" stay as legacy aliases,
+// only if no other card already uses them. "dishwasher-card" belongs to another card in the catalog: not registered any more.
+const apcDefine = (tag, kind) => { if(customElements.get(tag)) return false; try{ customElements.define(tag, class extends ApplianceCard { get kind(){ return kind; } }); return true; }catch(e){ return false; } };
+apcDefine('appliance-washer-card','washer');
+apcDefine('appliance-dishwasher-card','dishwasher');
+apcDefine('appliance-dryer-card','dryer');
+apcDefine('washer-card','washer');   // legacy alias, only if free
+apcDefine('dryer-card','dryer');     // legacy alias, only if free
 window.customCards=window.customCards||[];
-window.customCards.push({type:'washer-card',name:'Washer Card',description:'Futuristic animated washing machine with real phase, steps, remaining time and cycle energy'},{type:'dishwasher-card',name:'Dishwasher Card',description:'Futuristic animated dishwasher with spray arms, jets and heating'},{type:'dryer-card',name:'Dryer Card',description:'Futuristic animated tumble dryer (phase from a smart plug power reading)'});
+for(const c of [
+  {type:'appliance-washer-card',name:'Appliance Washer Card',description:'Futuristic animated washing machine with real phase, steps, remaining time and cycle energy'},
+  {type:'appliance-dishwasher-card',name:'Appliance Dishwasher Card',description:'Futuristic animated dishwasher with spray arms, jets and heating'},
+  {type:'appliance-dryer-card',name:'Appliance Dryer Card',description:'Futuristic animated tumble dryer (phase from a smart plug power reading)'},
+]) if(!window.customCards.some(x=>x&&x.type===c.type)) window.customCards.push(c);
 console.info(`%c APPLIANCE-CARDS %c v${APC_VERSION} `,'color:#020814;background:#00E5FF;font-weight:700','color:#00E5FF;background:#020814');
