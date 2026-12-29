@@ -1,5 +1,7 @@
 /* Appliance Cards — futuristic animated washing machine & dishwasher cards for Home Assistant */
-const APC_VERSION = "0.4.0";
+const APC_VERSION = "1.0.1";
+// Escape for every value that comes from entities or config before it goes into innerHTML
+const APC_ESC = v => String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 (()=>{ if(!document.getElementById('apc-font')){ const l=document.createElement('link'); l.id='apc-font'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap'; document.head.appendChild(l); } })();
 const APC_T = {
   it:{off:'Spenta',weigh:'Pesatura',pre:'Prelavaggio',wash:'Lavaggio',heat:'Riscaldamento',rinse:'Risciacquo',spin:'Centrifuga',dry:'Asciugatura',cool:'Raffreddamento',end:'Finito',wrinkle:'Antipiega',delay:'Avvio ritardato',pause:'In pausa',air:'Air wash',
@@ -52,7 +54,7 @@ class ApplianceCard extends HTMLElement {
     let sub=heat?(kind==='dryer'?T.hotair:T.heating):done?T.done:!on?(key==='pause'?'':T.idle):kind==='dishwasher'?T.pump:kind==='dryer'?T.tumbling:'';
     const k=[kind,Math.round(w),label,step,heat,rem,endAt,name,JSON.stringify(stats),sv(c.switch)].join('|'); if(k===this._k) return; this._k=k;
     let steps='';
-    if(kind==='washer'&&c.phase){ const S=['s_weigh','s_wash','s_rinse','s_spin','s_end']; steps=`<div class="steps">${S.map((s,i)=>`<div class="sg ${i<step||(done&&i===4)?'ok':i===step?'cur':''}"><b></b><span>${T[s]}</span></div>`).join('')}</div>`; }
+    if(kind==='washer'&&c.phase){ const S=['s_weigh','s_wash','s_rinse','s_spin','s_end']; steps=`<div class="steps">${S.map((s,i)=>`<div class="sg ${i<step||(done&&i===4)?'ok':i===step?'cur':''}"><b></b><span>${APC_ESC(T[s])}</span></div>`).join('')}</div>`; }
     const svg=kind==='washer'?this.washer(on,spin,heat,done,key==='rinse',col,isNaN(prog)?NaN:prog/100):kind==='dryer'?this.dryer(on,heat,col):this.dish(on,heat,col);
     this.shadowRoot.innerHTML=`<style>
       :host{--c:${col}}
@@ -93,7 +95,7 @@ class ApplianceCard extends HTMLElement {
       .dy{transform-origin:70px 98px;animation:rt 2.6s linear infinite} .hud3{transform-origin:70px 98px;animation:rt 14s linear infinite} .hw{animation:hw 1.4s ease-in-out infinite;opacity:0} @keyframes hw{0%{transform:translateY(6px);opacity:0}40%{opacity:.9}100%{transform:translateY(-16px);opacity:0}}
     </style><ha-card><span class="cn c1"></span><span class="cn c2"></span><span class="cn c3"></span><span class="cn c4"></span>
       <div class="art">${svg}</div>
-      <div class="info"><div class="nm"><i></i>${name}${c.switch?`<button class="swb ${sv(c.switch)==='on'?'on':''}" data-a="sw" title="Presa">⏻</button>`:''}</div><div class="ph">${label}</div><div class="sub">${sub}</div>${steps}<div class="grid">${stats.map(([l,v,x])=>`<div class="ch"><small>${l}</small><b>${v}</b>${x?`<em>${x}</em>`:''}</div>`).join('')}</div></div></ha-card>`;
+      <div class="info"><div class="nm"><i></i>${APC_ESC(name)}${c.switch?`<button class="swb ${sv(c.switch)==='on'?'on':''}" data-a="sw" title="Presa">⏻</button>`:''}</div><div class="ph">${APC_ESC(label)}</div><div class="sub">${APC_ESC(sub)}</div>${steps}<div class="grid">${stats.map(([l,v,x])=>`<div class="ch"><small>${APC_ESC(l)}</small><b>${APC_ESC(v)}</b>${x?`<em>${APC_ESC(x)}</em>`:''}</div>`).join('')}</div></div></ha-card>`;
   }
   washer(on,spin,heat,done,rinse,col,pr){
     const N='#00E5FF', lvl=spin?126:rinse?94:104, L=2*Math.PI*47;
