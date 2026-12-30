@@ -95,6 +95,12 @@ switch: switch.dryer_plug          # optional
 
 Tapping the card opens the more-info dialog.
 
+The ⏻ button needs **two taps within 3 seconds**: the first tap shows *Tocca di nuovo per confermare* / *Tap again to confirm*
+and remembers the exact command (turn on or turn off); the second tap sends that command. If the plug changes state in between,
+the confirmation is cancelled and nothing is sent.
+
+If the power sensor does not exist (a typo or a renamed entity), the card says **Entità non trovata** / **Entity not found** with the id.
+
 ## SmartThings changes (December 2026)
 
 Since **15 December 2026** the official SmartThings integration only works with a paid **SmartThings API Developer Plan** and has to be set up again with a Personal Access Token (Home Assistant 2026.12 and newer). The washer entities themselves did not change: job state, machine state and completion time keep the same values.
@@ -109,8 +115,8 @@ The dishwasher and dryer cards only use a smart plug, so they are not affected.
 ## Fonts
 
 The card works fully offline: it makes no request to Google Fonts or any other server.
-The Orbitron and Rajdhani fonts (latin subset) are embedded in `appliance-cards.js`. Both are licensed under the SIL Open Font License 1.1, see [OFL.txt](OFL.txt).
+The Orbitron and Rajdhani fonts (latin subset) are embedded in `appliance-cards.js`, in the font block shared by the cards of this family (it also carries Righteous, so the fonts are loaded only once when you use several of these cards). All are licensed under the SIL Open Font License 1.1, see [OFL.txt](OFL.txt).
 
 ## License
 
-MIT (code). The embedded fonts: SIL Open Font License 1.1.
+MIT for the code, SIL Open Font License 1.1 for the fonts.
